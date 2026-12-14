@@ -145,6 +145,7 @@
       const img = document.createElement("img");
       img.src = foto.archivo || "";
       img.alt = foto.titulo || `Foto ${idx + 1}`;
+      img.decoding = "async";
 
       let isLoaded = false;
 
@@ -226,7 +227,7 @@
       videoEl.muted = true;
       videoEl.defaultMuted = true;
       videoEl.loop = true;
-      videoEl.preload = "auto";
+      videoEl.preload = "metadata";
       videoEl.src = vid.archivo || "";
 
       const soundBtn = document.createElement("button");
@@ -310,6 +311,8 @@
     const videos = document.querySelectorAll("#video-grid video");
     if (videos.length === 0) return;
 
+    const isMobile = window.innerWidth <= 768;
+
     if (!("IntersectionObserver" in window)) {
       videos.forEach((v) => v.play().catch(() => {}));
       return;
@@ -320,13 +323,18 @@
         entries.forEach((entry) => {
           const video = entry.target;
           if (entry.isIntersecting) {
+            if (isMobile) {
+              videos.forEach((other) => {
+                if (other !== video) other.pause();
+              });
+            }
             video.play().catch(() => {});
           } else {
             video.pause();
           }
         });
       },
-      { threshold: 0.35 }
+      { threshold: isMobile ? 0.55 : 0.35 }
     );
 
     videos.forEach((video) => observer.observe(video));
@@ -765,6 +773,7 @@
   setupEnvelope();
   setupLightbox();
   setupInteractions();
-  startAmbientPetals(65);
+  const isMobileScreen = window.innerWidth <= 768;
+  startAmbientPetals(isMobileScreen ? 26 : 65);
   revealVisibleSections();
 })();

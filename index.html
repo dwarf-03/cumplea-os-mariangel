@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti, con mucho cariño 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Lienzo de confeti y pétalos rosas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fondo ambiental suave -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- Pantalla inicial tipo sobre sellado -->
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-labelledby="envelope-title">
+    <div class="envelope-card">
+      <div class="envelope-visual" id="envelope-visual">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter-peek">
+          <span class="peek-heart">💌</span>
+          <span class="peek-name" id="envelope-peek-name">Mariangel</span>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal" aria-hidden="true">✿</div>
+      </div>
+
+      <p class="envelope-kicker" id="envelope-kicker">Tienes una sorpresa especial</p>
+      <h2 id="envelope-title" class="envelope-heading">Para <span id="envelope-name">Mariangel</span></h2>
+      <p class="envelope-sub">Hecho especialmente para sacarte una sonrisa hoy ✨</p>
+
+      <button id="open-gift-btn" class="btn-primary btn-lg" type="button">
+        <span id="envelope-btn-text">Abrir mi regalo</span>
+        <span class="btn-sparkle" aria-hidden="true">🌸</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Barra flotante superior -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="#inicio" class="brand-pill">
+        <span aria-hidden="true">🌷</span>
+        <span id="top-brand-name">Para Mariangel</span>
+      </a>
+
+      <nav class="top-nav" aria-label="Secciones">
+        <a href="#carta">Carta</a>
+        <a href="#fotos">Fotos</a>
+        <a href="#videos">Videos</a>
+      </nav>
+
+      <button id="music-toggle-btn" class="music-pill" type="button" aria-pressed="false" title="Activar o pausar música">
+        <span class="music-icon" aria-hidden="true">🎵</span>
+        <span class="music-label">Música</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero principal -->
+    <section id="inicio" class="hero section-reveal">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="ribbon-badge">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="hero-kicker">Un detalle hecho con mucho cariño</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">¡Feliz cumpleaños, Mariangel!</h1>
+
+          <p id="hero-subtitle" class="hero-subtitle">
+            Hoy celebramos tu vida, tu luz y cada momento tan especial que compartes con quienes te queremos.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#carta" class="btn-primary">Leer mi mensaje 💌</a>
+            <a href="#fotos" class="btn-secondary">Ver recuerdos 📸</a>
+          </div>
+
+          <p id="hero-date" class="hero-date">Para una amiga inolvidable</p>
+        </div>
+
+        <div class="hero-showcase" aria-hidden="true">
+          <div class="floating-card polaroid-preview card-back">
+            <div class="preview-art preview-art-1">
+              <span>🌷</span>
+              <small>Tu luz</small>
+            </div>
+          </div>
+          <div class="floating-card polaroid-preview card-front" id="hero-featured-photo-wrap">
+            <div class="tape"></div>
+            <div class="preview-art preview-art-2" id="hero-featured-photo">
+              <span class="hero-monogram" id="hero-monogram">M</span>
+              <small id="hero-polaroid-caption">Siempre tú ✨</small>
+            </div>
+            <p class="hero-polaroid-footer" id="hero-polaroid-footer">Mariangel ✨</p>
+          </div>
+          <span class="floating-sticker s1">💖</span>
+          <span class="floating-sticker s2">🎀</span>
+          <span class="floating-sticker s3">✨</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carta / Mensaje lindo -->
+    <section id="carta" class="letter-section section-reveal">
+      <div class="container">
+        <article class="letter-paper">
+          <div class="letter-seal" aria-hidden="true">✿</div>
+          <div class="letter-corner top-left" aria-hidden="true">🌸</div>
+          <div class="letter-corner bottom-left" aria-hidden="true">🌷</div>
+          <div class="letter-header">
+            <span class="section-tag">Con todo mi corazón</span>
+            <h2 id="letter-greeting" class="letter-greeting">Querida Mariangel,</h2>
+          </div>
+
+          <div class="letter-divider" aria-hidden="true">
+            <span></span>
+            <i>🎀</i>
+            <span></span>
+          </div>
+
+          <div id="letter-body" class="letter-body">
+            <!-- Rellenado dinámicamente desde config.js -->
+          </div>
+
+          <footer class="letter-footer">
+            <p id="letter-closing" class="letter-closing">Con todo mi cariño,</p>
+            <p id="letter-signature" class="letter-signature">Tu amiga que te adora 💕</p>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cosas especiales -->
+    <section class="reasons-section section-reveal">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">Lo que te hace brillar</span>
+          <h2 id="reasons-title">Cositas que hacen única a Mariangel</h2>
+        </div>
+
+        <div id="reasons-grid" class="reasons-grid">
+          <!-- Rellenado dinámicamente desde config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería de Fotos -->
+    <section id="fotos" class="gallery-section section-reveal">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">Álbum Polaroid</span>
+          <h2 id="gallery-title">Nuestros momentos favoritos</h2>
+          <p id="gallery-subtitle" class="section-subtitle">
+            Pequeños instantes guardados con amor.
+          </p>
+        </div>
+
+        <div id="photo-grid" class="polaroid-grid">
+          <!-- Rellenado dinámicamente desde config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería de Videos -->
+    <section id="videos" class="videos-section section-reveal">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">Recuerdos en video</span>
+          <h2 id="videos-title">Momentos en movimiento</h2>
+          <p id="videos-subtitle" class="section-subtitle">
+            Videos especiales para revivir tus mejores instantes.
+          </p>
+        </div>
+
+        <div id="video-grid" class="video-grid">
+          <!-- Rellenado dinámicamente desde config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Cierre emotivo -->
+    <section class="finale-section section-reveal">
+      <div class="container">
+        <div class="finale-card">
+          <span class="finale-icon" aria-hidden="true">🎀</span>
+          <h2>¡Nunca olvides lo especial que eres!</h2>
+          <p>
+            Que la vida te abrace bonito siempre, y que nunca falten razones para celebrar juntas.
+          </p>
+          <button id="hug-btn" class="btn-primary btn-lg" type="button">
+            <span>Mandar un abrazo gigante</span>
+            <span aria-hidden="true">🫂💕</span>
+          </button>
+          <p id="hug-feedback" class="hug-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Hecho con amor para <strong id="footer-name">Mariangel</strong> 🌸</p>
+  </footer>
+
+  <!-- Lightbox para ver fotos en grande -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Vista ampliada de foto">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Cerrar">✕</button>
+    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Foto anterior">‹</button>
+    <figure class="lightbox-figure">
+      <div class="lightbox-media-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <figcaption class="lightbox-caption">
+        <strong id="lightbox-title"></strong>
+        <span id="lightbox-text"></span>
+      </figcaption>
+    </figure>
+    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Siguiente foto">›</button>
+  </div>
+
+  <!-- Audio opcional (si existe media/musica.mp3) -->
+  <audio id="bg-audio" preload="metadata"></audio>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
